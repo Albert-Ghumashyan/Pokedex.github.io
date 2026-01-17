@@ -1,14 +1,23 @@
 import { applyMiddleware, combineReducers, createStore } from "redux";
-import { currentUsersReducer, initialCurrentUser } from "./reducers/currentUser/currentUsersReducer";
-import { pokemonReducer, initialPokemon } from "./reducers/pokemon/pokemonReducer";
 import { thunk } from "redux-thunk";
+import { pokemonReducer, initialPokemon } from "./reducers/pokemon/pokemonReducer";
+import { currentUsersReducer, initialCurrentUser } from "./reducers/currentUser/currentUsersReducer";
 
-const store = createStore(combineReducers({
-    currentUsers:currentUsersReducer,
-    pokemonReducer:pokemonReducer
-}), {
-    currentUsers: initialCurrentUser,
-    pokemon:initialPokemon
-}, applyMiddleware(thunk))
+
+const rootReducer = combineReducers({
+    pokemon: pokemonReducer,
+    currentUsers: currentUsersReducer
+});
+
+const initialState = {
+    pokemon: initialPokemon,
+    currentUsers: initialCurrentUser
+};
+
+const store = createStore(
+    rootReducer,
+    initialState,
+    applyMiddleware(thunk)
+);
 
 export default store
